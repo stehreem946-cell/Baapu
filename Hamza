@@ -64,7 +64,7 @@ local specialAuraState = {
 	swordOrbitSpeed = 7,
 	radius = 5,
 	ufoEnabled = false,
-	ufoSize = 8,
+	ufoSize = 7,
 	ufoHeight = 6,
 	ufoOrbitEnabled = false,
 	ufoOrbitSpeed = 6,
@@ -144,20 +144,6 @@ local function showAuraLoadingScreen()
 	})
 	grad.Rotation = 32
 
-	local dots = {}
-	for i = 1, 22 do
-		local d = Instance.new("Frame")
-		local sz = math.random(4, 10)
-		d.Size = UDim2.fromOffset(sz, sz)
-		d.Position = UDim2.fromScale(math.random(), math.random())
-		d.BackgroundColor3 = (i % 3 == 0) and GOLD_GLOW or ((i % 2 == 0) and VOID_PURPLE or CYAN_GLOW)
-		d.BackgroundTransparency = 0.5
-		d.BorderSizePixel = 0
-		d.Parent = bg
-		Instance.new("UICorner", d).CornerRadius = UDim.new(1, 0)
-		table.insert(dots, { frame = d, speed = 0.25 + math.random() * 0.55, phase = math.random() * math.pi * 2 })
-	end
-
 	local card = Instance.new("Frame")
 	card.Size = UDim2.fromOffset(406, 336)
 	card.Position = UDim2.new(0.5, -203, 0.5, -168)
@@ -169,39 +155,16 @@ local function showAuraLoadingScreen()
 	cardStroke.Color = RED_GLOW
 	cardStroke.Thickness = 2
 
-	local vBadge = Instance.new("TextLabel")
-	vBadge.Size = UDim2.fromOffset(106, 20)
-	vBadge.Position = UDim2.new(1, -118, 0, 12)
-	vBadge.BackgroundColor3 = BG_INPUT
-	vBadge.Text = "v16 • ULTRA"
-	vBadge.Font = Enum.Font.GothamBlack
-	vBadge.TextSize = 9
-	vBadge.TextColor3 = CYAN_GLOW
-	vBadge.BorderSizePixel = 0
-	vBadge.Parent = card
-	Instance.new("UICorner", vBadge).CornerRadius = UDim.new(1, 0)
-
-	local outerRing = Instance.new("Frame")
-	outerRing.Size = UDim2.fromOffset(132, 132)
-	outerRing.Position = UDim2.new(0.5, -66, 0, 20)
-	outerRing.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
-	outerRing.BorderSizePixel = 0
-	outerRing.Parent = card
-	Instance.new("UICorner", outerRing).CornerRadius = UDim.new(1, 0)
-	local outerGrad = Instance.new("UIGradient", outerRing)
-	outerGrad.Color = ColorSequence.new({
-		ColorSequenceKeypoint.new(0, GOLD_GLOW),
-		ColorSequenceKeypoint.new(0.5, VOID_PURPLE),
-		ColorSequenceKeypoint.new(1, CYAN_GLOW),
-	})
-
 	local holder = Instance.new("Frame")
 	holder.Size = UDim2.fromOffset(118, 118)
-	holder.Position = UDim2.new(0.5, -59, 0.5, -59)
+	holder.Position = UDim2.new(0.5, -59, 0, 26)
 	holder.BackgroundColor3 = BG_DARK
 	holder.BorderSizePixel = 0
-	holder.Parent = outerRing
+	holder.Parent = card
 	Instance.new("UICorner", holder).CornerRadius = UDim.new(1, 0)
+	local holderStroke = Instance.new("UIStroke", holder)
+	holderStroke.Color = GOLD_GLOW
+	holderStroke.Thickness = 2
 
 	local photoImg = Instance.new("ImageLabel")
 	photoImg.Size = UDim2.fromScale(1, 1)
@@ -212,23 +175,11 @@ local function showAuraLoadingScreen()
 	Instance.new("UICorner", photoImg).CornerRadius = UDim.new(1, 0)
 	task.spawn(function() loadRobloxPfpInto(photoImg, OWNER_USERNAME, FALLBACK_USER_ID) end)
 
-	local badge = Instance.new("TextLabel")
-	badge.Size = UDim2.fromOffset(124, 22)
-	badge.Position = UDim2.new(0.5, -62, 0, 140)
-	badge.BackgroundColor3 = RED_DARK
-	badge.Text = "👑 OWNER"
-	badge.Font = Enum.Font.GothamBlack
-	badge.TextSize = 10
-	badge.TextColor3 = GOLD_GLOW
-	badge.BorderSizePixel = 0
-	badge.Parent = card
-	Instance.new("UICorner", badge).CornerRadius = UDim.new(1, 0)
-
 	local title = Instance.new("TextLabel")
 	title.Size = UDim2.new(1, -24, 0, 24)
-	title.Position = UDim2.new(0, 12, 0, 168)
+	title.Position = UDim2.new(0, 12, 0, 166)
 	title.BackgroundTransparency = 1
-	title.Text = HUB_NAME .. "  •  " .. OWNER_USERNAME
+	title.Text = HUB_NAME .. "  •  100x ULTRA"
 	title.Font = Enum.Font.GothamBlack
 	title.TextSize = 14
 	title.TextColor3 = GOLD_GLOW
@@ -244,37 +195,9 @@ local function showAuraLoadingScreen()
 	socials.TextColor3 = TEXT_MUTED
 	socials.Parent = card
 
-	local chips = { "5-RING PULSAR", "OPEN CROWN", "UFO RAILGUN", "RAIL BLASTER" }
-	local chipLabels = {}
-	for i, txt in ipairs(chips) do
-		local c = Instance.new("TextLabel")
-		c.Size = UDim2.fromOffset(90, 18)
-		c.Position = UDim2.new(0, 14 + (i - 1) * 95, 0, 216)
-		c.BackgroundColor3 = BG_INPUT
-		c.Text = txt
-		c.Font = Enum.Font.GothamBold
-		c.TextSize = 8
-		c.TextColor3 = TEXT_MUTED
-		c.BorderSizePixel = 0
-		c.Parent = card
-		Instance.new("UICorner", c).CornerRadius = UDim.new(0, 5)
-		table.insert(chipLabels, c)
-	end
-
-	local percentLbl = Instance.new("TextLabel")
-	percentLbl.Size = UDim2.new(1, -40, 0, 18)
-	percentLbl.Position = UDim2.new(0, 20, 0, 244)
-	percentLbl.BackgroundTransparency = 1
-	percentLbl.Text = "0%"
-	percentLbl.TextXAlignment = Enum.TextXAlignment.Right
-	percentLbl.Font = Enum.Font.GothamBlack
-	percentLbl.TextSize = 11
-	percentLbl.TextColor3 = CYAN_GLOW
-	percentLbl.Parent = card
-
 	local barBg = Instance.new("Frame")
 	barBg.Size = UDim2.new(1, -40, 0, 14)
-	barBg.Position = UDim2.new(0, 20, 0, 264)
+	barBg.Position = UDim2.new(0, 20, 0, 252)
 	barBg.BackgroundColor3 = BG_INPUT
 	barBg.BorderSizePixel = 0
 	barBg.Parent = card
@@ -282,75 +205,32 @@ local function showAuraLoadingScreen()
 
 	local barFill = Instance.new("Frame")
 	barFill.Size = UDim2.fromScale(0, 1)
-	barFill.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+	barFill.BackgroundColor3 = CYAN_GLOW
 	barFill.BorderSizePixel = 0
 	barFill.Parent = barBg
 	Instance.new("UICorner", barFill).CornerRadius = UDim.new(1, 0)
-	local barGrad = Instance.new("UIGradient", barFill)
-	barGrad.Color = ColorSequence.new({
-		ColorSequenceKeypoint.new(0, RED_GLOW),
-		ColorSequenceKeypoint.new(0.5, VOID_PURPLE),
-		ColorSequenceKeypoint.new(1, GOLD_GLOW),
-	})
 
 	local statusLbl = Instance.new("TextLabel")
 	statusLbl.Size = UDim2.new(1, -24, 0, 24)
-	statusLbl.Position = UDim2.new(0, 12, 0, 290)
+	statusLbl.Position = UDim2.new(0, 12, 0, 282)
 	statusLbl.BackgroundTransparency = 1
-	statusLbl.Text = "Initializing 5-Ring Pulsar Aura..."
+	statusLbl.Text = "Initializing Sleek UFO, Railgun & Rail Blaster..."
 	statusLbl.Font = Enum.Font.GothamBold
 	statusLbl.TextSize = 11
-	statusLbl.TextColor3 = Color3.fromRGB(220, 208, 216)
+	statusLbl.TextColor3 = TEXT_LIGHT
 	statusLbl.Parent = card
 
-	local stages = {
-		{ 0.0, "Initializing 5-Ring Pulsar Aura..." },
-		{ 0.25, "Forging Open-Top Royal Crown..." },
-		{ 0.50, "Calibrating Sharp Swords & Back Formation..." },
-		{ 0.75, "Arming UFO, Railgun & Red-Blue Blaster..." },
-		{ 0.95, "Ready — Entering AURA HUB" },
-	}
-
-	local running = true
-	local spinConn = RunService.RenderStepped:Connect(function(dt)
-		if not running then return end
-		outerGrad.Rotation = (outerGrad.Rotation + dt * 175) % 360
-		local t = os.clock()
-		for _, d in ipairs(dots) do
-			local yOff = math.sin(t * d.speed + d.phase) * 0.025
-			d.frame.Position = UDim2.fromScale(d.frame.Position.X.Scale, math.clamp(d.frame.Position.Y.Scale + yOff * dt, 0.02, 0.96))
-		end
-	end)
-
 	task.spawn(function()
-		local duration = 2.8
 		local t0 = os.clock()
-		while os.clock() - t0 < duration do
-			local p = math.clamp((os.clock() - t0) / duration, 0, 1)
+		while os.clock() - t0 < 2.2 do
+			local p = math.clamp((os.clock() - t0) / 2.2, 0, 1)
 			barFill.Size = UDim2.fromScale(p, 1)
-			percentLbl.Text = tostring(math.floor(p * 100 + 0.5)) .. "%"
-			for i, lbl in ipairs(chipLabels) do
-				local active = p >= ((i - 1) * 0.22)
-				lbl.TextColor3 = active and GOLD_GLOW or TEXT_MUTED
-				lbl.BackgroundColor3 = active and RED_DARK or BG_INPUT
-			end
-			for i = #stages, 1, -1 do
-				if p >= stages[i][1] then statusLbl.Text = stages[i][2]; break end
-			end
 			RunService.RenderStepped:Wait()
 		end
 		barFill.Size = UDim2.fromScale(1, 1)
-		percentLbl.Text = "100%"
-		running = false
-		if spinConn then spinConn:Disconnect() end
-		local fade = TweenService:Create(bg, TweenInfo.new(0.4), { BackgroundTransparency = 1 })
-		for _, d in ipairs(gui:GetDescendants()) do
-			if d:IsA("TextLabel") then TweenService:Create(d, TweenInfo.new(0.3), { TextTransparency = 1 }):Play()
-			elseif d:IsA("ImageLabel") then TweenService:Create(d, TweenInfo.new(0.3), { ImageTransparency = 1 }):Play()
-			elseif d:IsA("Frame") and d ~= bg then TweenService:Create(d, TweenInfo.new(0.3), { BackgroundTransparency = 1 }):Play() end
-		end
-		fade:Play()
-		fade.Completed:Once(function() pcall(function() gui:Destroy() end) end)
+		statusLbl.Text = "Ready — Entering AURA HUB"
+		task.wait(0.25)
+		pcall(function() gui:Destroy() end)
 	end)
 end
 
@@ -442,6 +322,17 @@ local function attachEmitter(parentPart, baseModel, cfg)
 	end
 	return ok and pe or nil
 end
+
+local function spawnImpactFlash(parent, pos, color, range, brightness, duration)
+	if antiLagEnabled or not parent then return end
+	local anchor = makeWorldPart("ImpactFlash", Enum.PartType.Ball, Vector3.new(0.5, 0.5, 0.5), color, Enum.Material.Neon, 1, parent, 0)
+	anchor.CFrame = CFrame.new(pos)
+	local pl = Instance.new("PointLight")
+	pl.Color = color; pl.Range = range or 36; pl.Brightness = brightness or 6; pl.Shadows = false; pl.Parent = anchor
+	task.delay(duration or 0.25, function()
+		if anchor and anchor.Parent then pcall(function() anchor:Destroy() end) end
+	end)
+end
 -- AURA HUB | Part 3/16: Sound FX & Camera Shake
 local SOUND_IDS = {
 	slam = "rbxassetid://9114221580",
@@ -500,7 +391,7 @@ local function shakeCamera(duration, magnitude, frequency, originPos, maxDistanc
 		if fh then fh.CameraOffset = fh.CameraOffset - last end
 	end)
 end
--- AURA HUB | Part 4/16: 5-Ring Pulsar Aura Rig
+-- AURA HUB | Part 4/16: Realistic 5-Ring Pulsar Aura Rig
 local pulsarRig = nil
 local function destroyPulsarRig()
 	if pulsarRig and pulsarRig.model then pcall(function() pulsarRig.model:Destroy() end) end
@@ -511,35 +402,35 @@ local function rebuildPulsarRig()
 	destroyPulsarRig()
 	if antiLagEnabled or not auraState.enabled then return end
 	local model = Instance.new("Model"); model.Name = "AuraHub_PulsarRig"; model.Parent = auraFolder
-	local core = makeWorldPart("PulsarCore", Enum.PartType.Ball, Vector3.new(3.0, 3.0, 3.0), VOID_BLACK, Enum.Material.SmoothPlastic, 0, model, 0.65)
-	local innerGlow = makeWorldPart("InnerSingularity", Enum.PartType.Ball, Vector3.new(3.6, 3.6, 3.6), VOID_PURPLE, Enum.Material.ForceField, 0.2, model, 0.5)
-	local shell = makeWorldPart("OuterLensing", Enum.PartType.Ball, Vector3.new(4.5, 4.5, 4.5), CYAN_GLOW, Enum.Material.ForceField, 0.55, model, 0.3)
-	local pl = Instance.new("PointLight"); pl.Color = VOID_PURPLE; pl.Range = 36; pl.Brightness = 5; pl.Shadows = false; pl.Parent = core
-	attachEmitter(innerGlow, model, { name = "PulsarFilaments", color = ColorSequence.new({ ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 235, 255)), ColorSequenceKeypoint.new(0.5, VOID_PURPLE), ColorSequenceKeypoint.new(1, CYAN_GLOW) }), size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.65), NumberSequenceKeypoint.new(1, 0) }), transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.1), NumberSequenceKeypoint.new(1, 1) }), rate = 48, speed = NumberRange.new(3, 11), spread = Vector2.new(180, 180) })
+	local core = makeWorldPart("PulsarCore", Enum.PartType.Ball, Vector3.new(2.8, 2.8, 2.8), VOID_BLACK, Enum.Material.SmoothPlastic, 0, model, 0.78)
+	local innerGlow = makeWorldPart("InnerSingularity", Enum.PartType.Ball, Vector3.new(3.5, 3.5, 3.5), VOID_PURPLE, Enum.Material.ForceField, 0.18, model, 0.55)
+	local shell = makeWorldPart("OuterLensing", Enum.PartType.Ball, Vector3.new(4.6, 4.6, 4.6), CYAN_GLOW, Enum.Material.ForceField, 0.5, model, 0.35)
+	local pl = Instance.new("PointLight"); pl.Color = VOID_PURPLE; pl.Range = 38; pl.Brightness = 5.2; pl.Shadows = false; pl.Parent = core
+	attachEmitter(innerGlow, model, { name = "PulsarFilaments", color = ColorSequence.new({ ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 240, 255)), ColorSequenceKeypoint.new(0.5, VOID_PURPLE), ColorSequenceKeypoint.new(1, CYAN_GLOW) }), size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.65), NumberSequenceKeypoint.new(1, 0) }), transparency = NumberSequenceKeypoint.new({ NumberSequenceKeypoint.new(0, 0.1), NumberSequenceKeypoint.new(1, 1) }), rate = 54, speed = NumberRange.new(3, 12), spread = Vector2.new(180, 180) })
 
 	local ringSpecs = {
-		{ radius = 3.2, count = 28, colA = Color3.fromRGB(255, 130, 255), colB = Color3.fromRGB(160, 45, 255), speedMul = 1.4, tilt = CFrame.Angles(math.rad(22), 0, math.rad(12)), segLen = 0.95, segThick = 0.16, crystalEvery = 7 },
-		{ radius = 4.4, count = 32, colA = CYAN_GLOW, colB = Color3.fromRGB(120, 95, 255), speedMul = -1.08, tilt = CFrame.Angles(math.rad(68), math.rad(24), 0), segLen = 1.08, segThick = 0.16, crystalEvery = 8 },
-		{ radius = 5.6, count = 36, colA = Color3.fromRGB(225, 85, 255), colB = Color3.fromRGB(255, 65, 125), speedMul = 0.88, tilt = CFrame.Angles(math.rad(-48), math.rad(35), math.rad(18)), segLen = 1.18, segThick = 0.18, crystalEvery = 9 },
-		{ radius = 6.9, count = 40, colA = Color3.fromRGB(125, 245, 255), colB = Color3.fromRGB(205, 135, 255), speedMul = -0.68, tilt = CFrame.Angles(math.rad(12), math.rad(-52), math.rad(30)), segLen = 1.28, segThick = 0.16, crystalEvery = 10 },
-		{ radius = 8.2, count = 44, colA = GOLD_GLOW, colB = Color3.fromRGB(190, 50, 140), speedMul = 0.52, tilt = CFrame.Angles(math.rad(82), math.rad(-15), math.rad(8)), segLen = 1.38, segThick = 0.16, crystalEvery = 11 },
+		{ radius = 3.2, count = 28, colA = Color3.fromRGB(255, 130, 255), colB = Color3.fromRGB(160, 45, 255), speedMul = 1.4, tilt = CFrame.Angles(math.rad(22), 0, math.rad(12)), segLen = 0.96, segThick = 0.15, crystalEvery = 7 },
+		{ radius = 4.4, count = 32, colA = CYAN_GLOW, colB = Color3.fromRGB(120, 95, 255), speedMul = -1.08, tilt = CFrame.Angles(math.rad(68), math.rad(24), 0), segLen = 1.1, segThick = 0.15, crystalEvery = 8 },
+		{ radius = 5.6, count = 36, colA = Color3.fromRGB(225, 85, 255), colB = Color3.fromRGB(255, 65, 125), speedMul = 0.88, tilt = CFrame.Angles(math.rad(-48), math.rad(35), math.rad(18)), segLen = 1.2, segThick = 0.16, crystalEvery = 9 },
+		{ radius = 6.9, count = 40, colA = Color3.fromRGB(125, 245, 255), colB = Color3.fromRGB(205, 135, 255), speedMul = -0.68, tilt = CFrame.Angles(math.rad(12), math.rad(-52), math.rad(30)), segLen = 1.3, segThick = 0.15, crystalEvery = 10 },
+		{ radius = 8.2, count = 44, colA = GOLD_GLOW, colB = Color3.fromRGB(190, 50, 140), speedMul = 0.52, tilt = CFrame.Angles(math.rad(82), math.rad(-15), math.rad(8)), segLen = 1.4, segThick = 0.15, crystalEvery = 11 },
 	}
 	local rings = {}
 	for rIdx, spec in ipairs(ringSpecs) do
 		local segs, crystals = {}, {}
 		for i = 1, spec.count do
-			local seg = makeWorldPart("Ring" .. rIdx .. "_Seg" .. i, Enum.PartType.Block, Vector3.new(spec.segThick, spec.segThick, spec.segLen), (i % 2 == 0) and spec.colA or spec.colB, Enum.Material.Neon, 0.22, model, 0.4)
+			local seg = makeWorldPart("Ring" .. rIdx .. "_Seg" .. i, Enum.PartType.Block, Vector3.new(spec.segThick, spec.segThick, spec.segLen), (i % 2 == 0) and spec.colA or spec.colB, Enum.Material.Neon, 0.2, model, 0.45)
 			table.insert(segs, { part = seg, angle = (i / spec.count) * math.pi * 2 })
 			if i % spec.crystalEvery == 0 then
-				local cr = makeWorldPart("RingCrystal_" .. rIdx .. "_" .. i, Enum.PartType.Ball, Vector3.new(0.45, 0.8, 0.45), GOLD_GLOW, Enum.Material.Neon, 0.08, model, 0.65)
+				local cr = makeWorldPart("RingCrystal_" .. rIdx .. "_" .. i, Enum.PartType.Ball, Vector3.new(0.45, 0.82, 0.45), GOLD_GLOW, Enum.Material.Neon, 0.06, model, 0.7)
 				table.insert(crystals, { part = cr, angle = (i / spec.count) * math.pi * 2 })
 			end
 		end
 		table.insert(rings, { spec = spec, segs = segs, crystals = crystals })
 	end
-	pulsarRig = { model = model, core = core, innerGlow = innerGlow, shell = shell, rings = rings }
+	pulsarRig = { model = model, core = core, innerGlow = innerGlow, shell = shell, light = pl, rings = rings }
 end
--- AURA HUB | Part 5/16: True Open-Top Royal Crown Rig
+-- AURA HUB | Part 5/16: Detailed Open-Top Royal Crown Rig
 local crownRig = nil
 local function destroyCrownRig()
 	if crownRig and crownRig.model then pcall(function() crownRig.model:Destroy() end) end
@@ -550,26 +441,26 @@ local function rebuildCrownRig()
 	destroyCrownRig()
 	if antiLagEnabled or not auraState.crownEnabled then return end
 	local model = Instance.new("Model"); model.Name = "AuraHub_CrownRig"; model.Parent = crownFolder
-	local lowerBand = makeWorldPart("CrownLowerBand", Enum.PartType.Cylinder, Vector3.new(0.24, 1.92, 1.92), GOLD_METALLIC, Enum.Material.Metal, 0, model, 0.78)
-	local upperRim = makeWorldPart("CrownUpperRim", Enum.PartType.Cylinder, Vector3.new(0.08, 2.02, 2.02), GOLD_BRIGHT, Enum.Material.Metal, 0, model, 0.85)
-	local rubyTrim = makeWorldPart("CrownRubyTrim", Enum.PartType.Cylinder, Vector3.new(0.06, 1.96, 1.96), Color3.fromRGB(215, 25, 65), Enum.Material.Neon, 0.25, model, 0.35)
-	local cl = Instance.new("PointLight"); cl.Color = GOLD_GLOW; cl.Range = 14; cl.Brightness = 1.6; cl.Shadows = false; cl.Parent = lowerBand
+	local lowerBand = makeWorldPart("CrownLowerBand", Enum.PartType.Cylinder, Vector3.new(0.24, 1.92, 1.92), GOLD_METALLIC, Enum.Material.Metal, 0, model, 0.85)
+	local upperRim = makeWorldPart("CrownUpperRim", Enum.PartType.Cylinder, Vector3.new(0.08, 2.02, 2.02), GOLD_BRIGHT, Enum.Material.Metal, 0, model, 0.9)
+	local rubyTrim = makeWorldPart("CrownRubyTrim", Enum.PartType.Cylinder, Vector3.new(0.06, 1.96, 1.96), Color3.fromRGB(215, 25, 65), Enum.Material.Neon, 0.22, model, 0.4)
+	local cl = Instance.new("PointLight"); cl.Color = GOLD_GLOW; cl.Range = 16; cl.Brightness = 2.0; cl.Shadows = false; cl.Parent = lowerBand
 
 	local prongs = {}
 	for i = 1, 16 do
 		local isMajor = (i % 4 == 1)
 		local isMinor = (i % 2 == 1) and not isMajor
-		local h = isMajor and 0.86 or (isMinor and 0.56 or 0.30)
+		local h = isMajor and 0.88 or (isMinor and 0.58 or 0.32)
 		local baseW = isMajor and 0.22 or (isMinor and 0.16 or 0.11)
-		local post = makeWorldPart("CrownPost_" .. i, Enum.PartType.Block, Vector3.new(0.07, h * 0.65, baseW), GOLD_METALLIC, Enum.Material.Metal, 0, model, 0.8)
+		local post = makeWorldPart("CrownPost_" .. i, Enum.PartType.Block, Vector3.new(0.07, h * 0.65, baseW), GOLD_METALLIC, Enum.Material.Metal, 0, model, 0.85)
 		local point = Instance.new("WedgePart")
 		point.Name = "CrownPoint_" .. i; point.Size = Vector3.new(0.06, h * 0.45, baseW * 0.82); point.Color = GOLD_BRIGHT
-		point.Material = Enum.Material.Metal; point.Reflectance = 0.85; point.Anchored = true; point.CanCollide = false; point.CanTouch = false; point.CanQuery = false; point.CastShadow = false; point.Parent = model
-		local gem = isMajor and makeWorldPart("CrownGem_" .. i, Enum.PartType.Ball, Vector3.new(0.16, 0.16, 0.16), Color3.fromRGB(255, 35, 85), Enum.Material.Neon, 0.12, model, 0.45) or nil
-		local arch = isMajor and makeWorldPart("CrownArch_" .. i, Enum.PartType.Block, Vector3.new(0.04, 0.04, 0.92), GOLD_BRIGHT, Enum.Material.Metal, 0.1, model, 0.78) or nil
+		point.Material = Enum.Material.Metal; point.Reflectance = 0.9; point.Anchored = true; point.CanCollide = false; point.CanTouch = false; point.CanQuery = false; point.CastShadow = false; point.Parent = model
+		local gem = isMajor and makeWorldPart("CrownGem_" .. i, Enum.PartType.Ball, Vector3.new(0.17, 0.17, 0.17), Color3.fromRGB(255, 35, 85), Enum.Material.Neon, 0.1, model, 0.5) or nil
+		local arch = isMajor and makeWorldPart("CrownArch_" .. i, Enum.PartType.Block, Vector3.new(0.04, 0.04, 0.92), GOLD_BRIGHT, Enum.Material.Metal, 0.08, model, 0.82) or nil
 		table.insert(prongs, { post = post, point = point, gem = gem, arch = arch, angle = (i / 16) * math.pi * 2, height = h, tilt = isMajor and 0.16 or 0.08 })
 	end
-	crownRig = { model = model, lowerBand = lowerBand, upperRim = upperRim, rubyTrim = rubyTrim, prongs = prongs }
+	crownRig = { model = model, lowerBand = lowerBand, upperRim = upperRim, rubyTrim = rubyTrim, light = cl, prongs = prongs }
 end
 -- AURA HUB | Part 6/16: Sharp Swords & Separated Back Formation
 local swordRigs, blackHoleRig = {}, nil
@@ -583,17 +474,17 @@ end
 
 local function createSharpSwordParts(parent, name, bladeCol, coreCol, guardCol, len, width, thick)
 	local m = Instance.new("Model"); m.Name = name; m.Parent = parent
-	local pommel = makeWorldPart("Pommel", Enum.PartType.Ball, Vector3.new(thick * 1.6, thick * 1.6, thick * 1.6), guardCol, Enum.Material.Metal, 0, m, 0.85)
-	local grip = makeWorldPart("Grip", Enum.PartType.Cylinder, Vector3.new(len * 0.16, thick * 0.9, thick * 0.9), Color3.fromRGB(20, 14, 26), Enum.Material.SmoothPlastic, 0, m, 0.25)
-	local guard = makeWorldPart("Guard", Enum.PartType.Block, Vector3.new(thick * 1.3, thick * 0.65, width * 2.5), guardCol, Enum.Material.Metal, 0, m, 0.9)
+	local pommel = makeWorldPart("Pommel", Enum.PartType.Ball, Vector3.new(thick * 1.6, thick * 1.6, thick * 1.6), guardCol, Enum.Material.Metal, 0, m, 0.88)
+	local grip = makeWorldPart("Grip", Enum.PartType.Cylinder, Vector3.new(len * 0.16, thick * 0.9, thick * 0.9), Color3.fromRGB(20, 14, 26), Enum.Material.SmoothPlastic, 0, m, 0.3)
+	local guard = makeWorldPart("Guard", Enum.PartType.Block, Vector3.new(thick * 1.3, thick * 0.65, width * 2.5), guardCol, Enum.Material.Metal, 0, m, 0.92)
 	local bodyLen = len * 0.72
 	local tipLen = len * 0.28
-	local blade = makeWorldPart("BladeBody", Enum.PartType.Block, Vector3.new(thick * 0.36, bodyLen, width), bladeCol, Enum.Material.Metal, 0.08, m, 0.72)
-	local fuller = makeWorldPart("Fuller", Enum.PartType.Block, Vector3.new(thick * 0.44, bodyLen * 0.92, width * 0.18), coreCol, Enum.Material.Neon, 0.2, m, 0.45)
+	local blade = makeWorldPart("BladeBody", Enum.PartType.Block, Vector3.new(thick * 0.36, bodyLen, width), bladeCol, Enum.Material.Metal, 0.06, m, 0.78)
+	local fuller = makeWorldPart("Fuller", Enum.PartType.Block, Vector3.new(thick * 0.44, bodyLen * 0.92, width * 0.18), coreCol, Enum.Material.Neon, 0.16, m, 0.5)
 	local tip = Instance.new("WedgePart")
 	tip.Name = "SharpTip"; tip.Size = Vector3.new(thick * 0.34, tipLen, width * 0.92); tip.Color = coreCol
-	tip.Material = Enum.Material.Neon; tip.Transparency = 0.1; tip.Anchored = true; tip.CanCollide = false; tip.CanTouch = false; tip.CanQuery = false; tip.CastShadow = false; tip.Parent = m
-	attachEmitter(blade, m, { name = name .. "_Trail", color = ColorSequence.new({ ColorSequenceKeypoint.new(0, coreCol), ColorSequenceKeypoint.new(1, bladeCol) }), size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.32), NumberSequenceKeypoint.new(1, 0) }), transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.2), NumberSequenceKeypoint.new(1, 1) }), rate = 20, speed = NumberRange.new(2, 5) })
+	tip.Material = Enum.Material.Neon; tip.Transparency = 0.08; tip.Anchored = true; tip.CanCollide = false; tip.CanTouch = false; tip.CanQuery = false; tip.CastShadow = false; tip.Parent = m
+	attachEmitter(blade, m, { name = name .. "_Trail", color = ColorSequence.new({ ColorSequenceKeypoint.new(0, coreCol), ColorSequenceKeypoint.new(1, bladeCol) }), size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.36), NumberSequenceKeypoint.new(1, 0) }), transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.18), NumberSequenceKeypoint.new(1, 1) }), rate = 24, speed = NumberRange.new(2, 6) })
 	return { model = m, pommel = pommel, grip = grip, guard = guard, blade = blade, fuller = fuller, tip = tip, len = len, width = width, thick = thick }
 end
 
@@ -621,7 +512,7 @@ local function buildSegmentedAccretionRing(parent, count, radius, thickness, arc
 	local arcs = {}
 	for i = 1, count do
 		local ang = (i / count) * math.pi * 2
-		local p = makeWorldPart("BH_Arc_" .. i, Enum.PartType.Block, Vector3.new(thickness, thickness * 1.4, arcLen), (i % 2 == 0) and colA or colB, Enum.Material.Neon, 0.22, parent, 0.25)
+		local p = makeWorldPart("BH_Arc_" .. i, Enum.PartType.Block, Vector3.new(thickness, thickness * 1.4, arcLen), (i % 2 == 0) and colA or colB, Enum.Material.Neon, 0.2, parent, 0.3)
 		table.insert(arcs, { part = p, angle = ang, radius = radius })
 	end
 	return arcs
@@ -704,6 +595,7 @@ local function runGiantSwordSlam(hrp, model, startOff, bladeCol, glowCol)
 	placeInvertedSlamSword(sw, groundCF * CFrame.new(0, -1.8, 0), 1.0)
 	playAuraSound("slam", { volume = 0.58, speed = 0.85, parentPart = sw.blade, life = 3 })
 	shakeCamera(0.7, 0.58, 22, groundCF.Position, 200)
+	spawnImpactFlash(model, groundCF.Position + Vector3.new(0, 2, 0), glowCol, 48, 7, 0.3)
 	spawnDoubleShockwave(groundCF.Position, groundY, model, bladeCol, glowCol, 68)
 	spawnDebrisCluster(groundCF.Position, groundY, model, 16, 22, bladeCol, glowCol, 16)
 	return fwd, impactPos, groundY, groundCF
@@ -733,6 +625,7 @@ local function slamMeteorAt(model, pos, radius, colOuter, colInner)
 	pcall(function() cone:Destroy() end)
 	playAuraSound("slam", { volume = 0.48, speed = 0.72, parentPart = core, life = 2.5 })
 	shakeCamera(0.45, math.clamp(radius * 0.05, 0.2, 0.7), 22, endPos, 190)
+	spawnImpactFlash(model, endPos, colInner, radius * 4, 5, 0.25)
 	spawnDoubleShockwave(endPos, groundY, model, colOuter, colInner, radius * 5.2)
 	spawnDebrisCluster(endPos, groundY, model, 12, radius * 2.2, colOuter, colInner, 16)
 	task.delay(1.6, function() pcall(function() core:Destroy(); cragA:Destroy(); plasma:Destroy() end) end)
@@ -1116,10 +1009,13 @@ local function triggerCombinedBlackHoleAttack()
 		effectBusy.combinedAttack = false
 	end)
 end
--- AURA HUB | Part 12/16: Overhead UFO, Railgun & Hold-to-Charge Building Blast
+-- AURA HUB | Part 12/16: Sleek UFO, Character Lock, Dual-Touch Fly & Detailed Railgun
 local ufoRig, railgunRig = nil, nil
 local railgunBusy, railgunLastFire = false, 0
-local ufoFlyPos, prevCameraType, prevCameraSubject, prevWalkSpeed, prevJumpPower = nil, nil, nil, nil, nil
+local ufoFlyPos, ufoYaw, camPitch = nil, 0, -0.16
+local savedCharLock = nil
+local moveStickInput, cameraTouchInput, lastCamTouchPos = nil, nil, nil
+local touchMoveVec = Vector2.zero
 
 local railgunChargeState = {
 	charging = false,
@@ -1139,17 +1035,17 @@ local function rebuildUfoRig()
 	destroyUfoRig()
 	if antiLagEnabled or not specialAuraState.ufoEnabled then return end
 	local model = Instance.new("Model"); model.Name = "AuraHub_CharacterUFO"; model.Parent = ufoFolder
-	local dome = makeWorldPart("UfoDome", Enum.PartType.Ball, Vector3.new(4.3, 2.2, 4.3), Color3.fromRGB(145, 235, 255), Enum.Material.Glass, 0.32, model, 0.5)
-	local hull = makeWorldPart("UfoHull", Enum.PartType.Cylinder, Vector3.new(1.35, 8.6, 8.6), Color3.fromRGB(36, 38, 46), Enum.Material.Metal, 0, model, 0.72)
-	local rim = makeWorldPart("UfoRim", Enum.PartType.Cylinder, Vector3.new(0.45, 9.2, 9.2), CYAN_GLOW, Enum.Material.Neon, 0.12, model, 0.45)
-	local underDisc = makeWorldPart("UfoUnder", Enum.PartType.Cylinder, Vector3.new(0.6, 4.8, 4.8), Color3.fromRGB(22, 24, 32), Enum.Material.Metal, 0, model, 0.55)
-	local beam = makeWorldPart("UfoBeam", Enum.PartType.Cylinder, Vector3.new(5.8, 3.6, 3.6), VOID_PURPLE, Enum.Material.ForceField, 0.62, model, 0.2)
+	local dome = makeWorldPart("UfoDome", Enum.PartType.Ball, Vector3.new(2.5, 1.35, 2.5), Color3.fromRGB(125, 238, 255), Enum.Material.Glass, 0.34, model, 0.5)
+	local hull = makeWorldPart("UfoHull", Enum.PartType.Cylinder, Vector3.new(0.58, 6.0, 6.0), Color3.fromRGB(34, 38, 50), Enum.Material.Metal, 0, model, 0.82)
+	local rim = makeWorldPart("UfoRim", Enum.PartType.Cylinder, Vector3.new(0.18, 6.35, 6.35), CYAN_GLOW, Enum.Material.Neon, 0.12, model, 0.5)
+	local underDisc = makeWorldPart("UfoUnder", Enum.PartType.Cylinder, Vector3.new(0.28, 3.2, 3.2), Color3.fromRGB(22, 24, 34), Enum.Material.Metal, 0, model, 0.65)
+	local beam = makeWorldPart("UfoBeam", Enum.PartType.Cylinder, Vector3.new(4.2, 2.2, 2.2), VOID_PURPLE, Enum.Material.ForceField, 0.66, model, 0.2)
 	local pods = {}
-	for i = 1, 10 do
-		table.insert(pods, { part = makeWorldPart("UfoPod_" .. i, Enum.PartType.Ball, Vector3.new(0.62, 0.42, 0.62), (i % 2 == 0) and CYAN_GLOW or GOLD_GLOW, Enum.Material.Neon, 0.08, model, 0.5), angle = (i / 10) * math.pi * 2 })
+	for i = 1, 8 do
+		table.insert(pods, { part = makeWorldPart("UfoPod_" .. i, Enum.PartType.Ball, Vector3.new(0.32, 0.28, 0.32), (i % 2 == 0) and CYAN_GLOW or GOLD_GLOW, Enum.Material.Neon, 0.06, model, 0.55), angle = (i / 8) * math.pi * 2 })
 	end
-	local light = Instance.new("PointLight"); light.Color = CYAN_GLOW; light.Range = 22; light.Brightness = 3.2; light.Shadows = false; light.Parent = rim
-	ufoRig = { model = model, dome = dome, hull = hull, rim = rim, underDisc = underDisc, beam = beam, pods = pods }
+	local light = Instance.new("PointLight"); light.Color = CYAN_GLOW; light.Range = 20; light.Brightness = 2.8; light.Shadows = false; light.Parent = rim
+	ufoRig = { model = model, dome = dome, hull = hull, rim = rim, underDisc = underDisc, beam = beam, pods = pods, light = light }
 end
 
 local function clearRailgunChargeVisuals()
@@ -1179,12 +1075,24 @@ local function rebuildRailgunRig()
 	destroyRailgunRig()
 	if antiLagEnabled or not specialAuraState.railgunEnabled then return end
 	local model = Instance.new("Model"); model.Name = "AuraHub_UfoRailgun"; model.Parent = railgunFolder
-	local body = makeWorldPart("RailBody", Enum.PartType.Block, Vector3.new(1.2, 0.9, 4.4), Color3.fromRGB(28, 32, 44), Enum.Material.Metal, 0, model, 0.72)
-	local railL = makeWorldPart("RailLeft", Enum.PartType.Block, Vector3.new(0.24, 0.28, 6.2), Color3.fromRGB(70, 185, 255), Enum.Material.Metal, 0, model, 0.85)
-	local railR = makeWorldPart("RailRight", Enum.PartType.Block, Vector3.new(0.24, 0.28, 6.2), Color3.fromRGB(70, 185, 255), Enum.Material.Metal, 0, model, 0.85)
-	local core = makeWorldPart("RailCore", Enum.PartType.Block, Vector3.new(0.28, 0.18, 5.8), CYAN_GLOW, Enum.Material.Neon, 0.08, model, 0.5)
-	local muzzle = makeWorldPart("RailMuzzle", Enum.PartType.Ball, Vector3.new(0.85, 0.85, 0.85), Color3.fromRGB(160, 240, 255), Enum.Material.Neon, 0.15, model, 0.4)
-	railgunRig = { model = model, body = body, railL = railL, railR = railR, core = core, muzzle = muzzle }
+	local body = makeWorldPart("RailBody", Enum.PartType.Block, Vector3.new(1.15, 0.72, 4.8), Color3.fromRGB(24, 28, 38), Enum.Material.Metal, 0, model, 0.78)
+	local shroud = makeWorldPart("RailShroud", Enum.PartType.Block, Vector3.new(1.42, 0.34, 2.5), Color3.fromRGB(40, 48, 66), Enum.Material.Metal, 0.08, model, 0.85)
+	local railL = makeWorldPart("RailLeft", Enum.PartType.Block, Vector3.new(0.2, 0.24, 6.8), Color3.fromRGB(85, 205, 255), Enum.Material.Metal, 0, model, 0.9)
+	local railR = makeWorldPart("RailRight", Enum.PartType.Block, Vector3.new(0.2, 0.24, 6.8), Color3.fromRGB(85, 205, 255), Enum.Material.Metal, 0, model, 0.9)
+	local core = makeWorldPart("RailCore", Enum.PartType.Block, Vector3.new(0.22, 0.14, 6.3), CYAN_GLOW, Enum.Material.Neon, 0.05, model, 0.65)
+	local muzzle = makeWorldPart("RailMuzzle", Enum.PartType.Ball, Vector3.new(0.95, 0.95, 0.95), Color3.fromRGB(185, 248, 255), Enum.Material.Neon, 0.12, model, 0.55)
+	local muzzleRing = makeWorldPart("RailMuzzleRing", Enum.PartType.Cylinder, Vector3.new(0.22, 1.65, 1.65), CYAN_GLOW, Enum.Material.Neon, 0.2, model, 0.5)
+	local coils, fins = {}, {}
+	for i = 1, 5 do
+		table.insert(coils, { part = makeWorldPart("RailCoil_" .. i, Enum.PartType.Block, Vector3.new(1.56, 0.18, 0.22), (i % 2 == 0) and CYAN_GLOW or Color3.fromRGB(220, 248, 255), Enum.Material.Neon, 0.18, model, 0.5), z = 1.45 - (i - 1) * 1.15 })
+	end
+	for i = 1, 4 do
+		local side = (i <= 2) and -1 or 1
+		table.insert(fins, { part = makeWorldPart("RailFin_" .. i, Enum.PartType.Block, Vector3.new(0.12, 0.68, 1.1), Color3.fromRGB(36, 44, 62), Enum.Material.Metal, 0, model, 0.8), x = side * 0.78, y = 0.25, z = (i % 2 == 1) and 0.6 or -1.1 })
+	end
+	local light = Instance.new("PointLight"); light.Color = CYAN_GLOW; light.Range = 20; light.Brightness = 2.6; light.Shadows = false; light.Parent = muzzle
+	attachEmitter(muzzle, model, { name = "RailgunArcs", color = ColorSequence.new({ ColorSequenceKeypoint.new(0, Color3.fromRGB(240, 255, 255)), ColorSequenceKeypoint.new(0.6, CYAN_GLOW), ColorSequenceKeypoint.new(1, Color3.fromRGB(16, 110, 230)) }), size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.65), NumberSequenceKeypoint.new(1, 0) }), transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.15), NumberSequenceKeypoint.new(1, 1) }), rate = 32, speed = NumberRange.new(2, 9), spread = Vector2.new(95, 95) })
+	railgunRig = { model = model, body = body, shroud = shroud, railL = railL, railR = railR, core = core, muzzle = muzzle, muzzleRing = muzzleRing, coils = coils, fins = fins, light = light }
 end
 
 local function spawnChargedBlueBlast(hitPos, chargeRatio)
@@ -1206,7 +1114,7 @@ local function spawnChargedBlueBlast(hitPos, chargeRatio)
 	local pillar = makeWorldPart("BlastPillar", Enum.PartType.Cylinder, Vector3.new(pillarH, pillarR * 0.45, pillarR * 0.45), Color3.fromRGB(115, 228, 255), Enum.Material.Neon, 0.16, model, 0.5)
 	coreBall.CFrame = CFrame.new(blastPos); auraBall.CFrame = CFrame.new(blastPos); outerShell.CFrame = CFrame.new(blastPos)
 	pillar.CFrame = CFrame.new(blastPos + Vector3.new(0, pillarH * 0.45, 0)) * CFrame.Angles(0, 0, math.rad(90))
-	attachEmitter(coreBall, model, { name = "MegaBlueBlastSparks", color = ColorSequence.new({ ColorSequenceKeypoint.new(0, Color3.fromRGB(248, 255, 255)), ColorSequenceKeypoint.new(0.45, Color3.fromRGB(25, 165, 255)), ColorSequenceKeypoint.new(1, Color3.fromRGB(12, 36, 110)) }), size = NumberSequence.new({ NumberSequenceKeypoint.new(0, isBuildingTier and 7.5 or 2.2), NumberSequenceKeypoint.new(1, 0) }), transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.08), NumberSequenceKeypoint.new(1, 1) }), rate = isBuildingTier and 160 or 85, speed = NumberRange.new(28, isBuildingTier and 115 or 48), spread = Vector2.new(180, 180) })
+	spawnImpactFlash(model, blastPos, CYAN_GLOW, 55, 7, 0.28)
 	playAuraSound("slam", { volume = isBuildingTier and 0.85 or 0.62, speed = isBuildingTier and 0.58 or 0.78, parentPart = coreBall, life = 3.5 })
 	shakeCamera(isBuildingTier and 1.15 or 0.55, isBuildingTier and (0.95 + c * 0.45) or 0.62, 28, blastPos, isBuildingTier and 420 or 240)
 	spawnDoubleShockwave(blastPos, groundY, model, Color3.fromRGB(20, 130, 255), Color3.fromRGB(195, 250, 255), isBuildingTier and (118 + c * 48) or 48)
@@ -1241,27 +1149,78 @@ local function fireChargedRailgunAt(targetPos, chargeRatio)
 	end)
 end
 
+local function setCharacterStill(locked)
+	local char = localPlayer.Character
+	local hrp = char and char:FindFirstChild("HumanoidRootPart")
+	local hum = char and char:FindFirstChildOfClass("Humanoid")
+	if not hrp or not hum then return end
+	if locked then
+		if not savedCharLock then
+			savedCharLock = { walkSpeed = hum.WalkSpeed, jumpPower = hum.JumpPower, autoRotate = hum.AutoRotate, cf = hrp.CFrame }
+		end
+		hum.AutoRotate = false; hum.WalkSpeed = 0; hum.JumpPower = 0
+		hrp.AssemblyLinearVelocity = Vector3.zero; hrp.AssemblyAngularVelocity = Vector3.zero
+		hrp.Anchored = true; hrp.CFrame = savedCharLock.cf
+	else
+		hrp.Anchored = false
+		if savedCharLock then
+			hum.WalkSpeed = savedCharLock.walkSpeed; hum.JumpPower = savedCharLock.jumpPower; hum.AutoRotate = savedCharLock.autoRotate
+			savedCharLock = nil
+		end
+	end
+end
+
 local function setUfoFlyEnabled(enabled)
 	local cam = Workspace.CurrentCamera
-	local char = localPlayer.Character
-	local hum = char and char:FindFirstChildOfClass("Humanoid")
-	local hrp = char and char:FindFirstChild("HumanoidRootPart")
+	local hrp = localPlayer.Character and localPlayer.Character:FindFirstChild("HumanoidRootPart")
 	if enabled then
 		specialAuraState.ufoEnabled = true
 		if not ufoRig then rebuildUfoRig() end
-		prevCameraType = cam and cam.CameraType or Enum.CameraType.Custom
-		prevCameraSubject = cam and cam.CameraSubject or nil
-		if hum then prevWalkSpeed = hum.WalkSpeed; prevJumpPower = hum.JumpPower; hum.WalkSpeed = 0; hum.JumpPower = 0 end
-		if cam then cam.CameraType = Enum.CameraType.Scriptable end
+		setCharacterStill(true)
 		ufoFlyPos = (ufoRig and ufoRig.hull and ufoRig.hull.Position) or (hrp and (hrp.Position + Vector3.new(0, 8, 0))) or Vector3.new(0, 12, 0)
 		specialAuraState.ufoFlyEnabled = true
+		if cam then cam.CameraType = Enum.CameraType.Scriptable end
 	else
 		specialAuraState.ufoFlyEnabled = false; ufoFlyPos = nil
-		if cam then cam.CameraType = prevCameraType or Enum.CameraType.Custom; if prevCameraSubject then cam.CameraSubject = prevCameraSubject end end
-		if hum then hum.WalkSpeed = prevWalkSpeed or 16; hum.JumpPower = prevJumpPower or 50 end
+		moveStickInput = nil; cameraTouchInput = nil; lastCamTouchPos = nil; touchMoveVec = Vector2.zero
+		setCharacterStill(false)
+		if cam then cam.CameraType = Enum.CameraType.Custom end
 	end
 end
--- AURA HUB | Part 13/16: Under-Mount RAIL BLASTER (Red + Blue Combo)
+
+local function isLeftJoystickZone(pos)
+	local cam = Workspace.CurrentCamera
+	local vp = cam and cam.ViewportSize or Vector2.new(1280, 720)
+	return pos.X < vp.X * 0.45 and pos.Y > vp.Y * 0.42
+end
+
+UserInputService.TouchStarted:Connect(function(input)
+	if not specialAuraState.ufoFlyEnabled then return end
+	if not moveStickInput and isLeftJoystickZone(input.Position) then
+		moveStickInput = input; touchMoveVec = Vector2.zero
+	elseif not cameraTouchInput then
+		cameraTouchInput = input; lastCamTouchPos = input.Position
+	end
+end)
+
+UserInputService.TouchMoved:Connect(function(input)
+	if not specialAuraState.ufoFlyEnabled then return end
+	if input == moveStickInput then
+		local d = input.Delta
+		touchMoveVec = Vector2.new(math.clamp(touchMoveVec.X + d.X / 42, -1, 1), math.clamp(touchMoveVec.Y - d.Y / 42, -1, 1))
+	elseif input == cameraTouchInput and lastCamTouchPos then
+		local d = input.Position - lastCamTouchPos; lastCamTouchPos = input.Position
+		ufoYaw -= d.X * 0.0065; camPitch = math.clamp(camPitch - d.Y * 0.0045, -1.1, 0.75)
+	end
+end)
+
+local function releaseUfoTouch(input)
+	if input == moveStickInput then moveStickInput = nil; touchMoveVec = Vector2.zero
+	elseif input == cameraTouchInput then cameraTouchInput = nil; lastCamTouchPos = nil end
+end
+UserInputService.TouchEnded:Connect(releaseUfoTouch)
+UserInputService.TouchCanceled:Connect(releaseUfoTouch)
+-- AURA HUB | Part 13/16: Detailed Under-Mount RAIL BLASTER
 local blasterRig, blasterLaserModel, blasterLaserParts = nil, nil, nil
 local blasterBusy = false
 
@@ -1280,14 +1239,20 @@ local function rebuildBlasterRig()
 	destroyBlasterRig()
 	if antiLagEnabled or not specialAuraState.railBlasterEnabled then return end
 	local model = Instance.new("Model"); model.Name = "AuraHub_UfoRailBlaster"; model.Parent = blasterFolder
-	local mount = makeWorldPart("BlasterMount", Enum.PartType.Cylinder, Vector3.new(0.75, 2.6, 2.6), Color3.fromRGB(26, 24, 34), Enum.Material.Metal, 0, model, 0.72)
-	local body = makeWorldPart("BlasterBody", Enum.PartType.Block, Vector3.new(1.5, 1.1, 3.6), Color3.fromRGB(30, 26, 40), Enum.Material.Metal, 0, model, 0.75)
-	local prongRed = makeWorldPart("BlasterProngRed", Enum.PartType.Block, Vector3.new(0.28, 0.34, 4.8), RB_RED, Enum.Material.Neon, 0.12, model, 0.45)
-	local prongBlue = makeWorldPart("BlasterProngBlue", Enum.PartType.Block, Vector3.new(0.28, 0.34, 4.8), RB_BLUE, Enum.Material.Neon, 0.12, model, 0.45)
-	local core = makeWorldPart("BlasterCore", Enum.PartType.Ball, Vector3.new(1.05, 1.05, 1.05), RB_CORE, Enum.Material.Neon, 0.08, model, 0.6)
-	local muzzle = makeWorldPart("BlasterMuzzle", Enum.PartType.Ball, Vector3.new(0.85, 0.85, 0.85), RB_RED, Enum.Material.Neon, 0.2, model, 0.5)
-	attachEmitter(core, model, { name = "BlasterDualAura", color = ColorSequence.new({ ColorSequenceKeypoint.new(0, RB_RED), ColorSequenceKeypoint.new(0.5, RB_CORE), ColorSequenceKeypoint.new(1, RB_BLUE) }), size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.7), NumberSequenceKeypoint.new(1, 0) }), transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.15), NumberSequenceKeypoint.new(1, 1) }), rate = 26, speed = NumberRange.new(2, 7), spread = Vector2.new(90, 90) })
-	blasterRig = { model = model, mount = mount, body = body, prongRed = prongRed, prongBlue = prongBlue, core = core, muzzle = muzzle }
+	local mount = makeWorldPart("BlasterMount", Enum.PartType.Cylinder, Vector3.new(0.65, 2.4, 2.4), Color3.fromRGB(24, 22, 32), Enum.Material.Metal, 0, model, 0.78)
+	local body = makeWorldPart("BlasterBody", Enum.PartType.Block, Vector3.new(1.55, 0.95, 3.8), Color3.fromRGB(28, 24, 38), Enum.Material.Metal, 0, model, 0.82)
+	local prongRed = makeWorldPart("BlasterProngRed", Enum.PartType.Block, Vector3.new(0.24, 0.3, 5.4), RB_RED, Enum.Material.Neon, 0.1, model, 0.55)
+	local prongBlue = makeWorldPart("BlasterProngBlue", Enum.PartType.Block, Vector3.new(0.24, 0.3, 5.4), RB_BLUE, Enum.Material.Neon, 0.1, model, 0.55)
+	local core = makeWorldPart("BlasterCore", Enum.PartType.Ball, Vector3.new(1.15, 1.15, 1.15), RB_CORE, Enum.Material.Neon, 0.06, model, 0.7)
+	local gyroRed = makeWorldPart("BlasterGyroRed", Enum.PartType.Cylinder, Vector3.new(0.14, 1.95, 1.95), RB_RED, Enum.Material.Neon, 0.22, model, 0.45)
+	local gyroBlue = makeWorldPart("BlasterGyroBlue", Enum.PartType.Cylinder, Vector3.new(0.14, 2.25, 2.25), RB_BLUE, Enum.Material.Neon, 0.22, model, 0.45)
+	local muzzle = makeWorldPart("BlasterMuzzle", Enum.PartType.Ball, Vector3.new(0.95, 0.95, 0.95), RB_CORE, Enum.Material.Neon, 0.12, model, 0.65)
+	local chevrons = {}
+	for i = 1, 4 do
+		table.insert(chevrons, { part = makeWorldPart("BlasterChevron_" .. i, Enum.PartType.Block, Vector3.new(1.75, 0.14, 0.22), (i % 2 == 0) and RB_BLUE or RB_RED, Enum.Material.Neon, 0.18, model, 0.5), z = 1.15 - (i - 1) * 0.95 })
+	end
+	attachEmitter(core, model, { name = "BlasterDualFlux", color = ColorSequence.new({ ColorSequenceKeypoint.new(0, RB_RED), ColorSequenceKeypoint.new(0.5, RB_CORE), ColorSequenceKeypoint.new(1, RB_BLUE) }), size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.75), NumberSequenceKeypoint.new(1, 0) }), transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.12), NumberSequenceKeypoint.new(1, 1) }), rate = 38, speed = NumberRange.new(3, 10), spread = Vector2.new(120, 120) })
+	blasterRig = { model = model, mount = mount, body = body, prongRed = prongRed, prongBlue = prongBlue, core = core, gyroRed = gyroRed, gyroBlue = gyroBlue, muzzle = muzzle, chevrons = chevrons }
 end
 
 local function spawnGigaRedBlueBlast(hitPos, isMassive)
@@ -1303,7 +1268,7 @@ local function spawnGigaRedBlueBlast(hitPos, isMassive)
 	local pillar = makeWorldPart("BlastPillar", Enum.PartType.Cylinder, Vector3.new(68 * sMul, 10 * sMul, 10 * sMul), RB_RED, Enum.Material.Neon, 0.18, model, 0.5)
 	redDome.CFrame = CFrame.new(blastPos); blueDome.CFrame = CFrame.new(blastPos); coreBall.CFrame = CFrame.new(blastPos)
 	pillar.CFrame = CFrame.new(blastPos + Vector3.new(0, 32 * sMul, 0)) * CFrame.Angles(0, 0, math.rad(90))
-	attachEmitter(coreBall, model, { name = "RedBlueBlastSparks", color = ColorSequence.new({ ColorSequenceKeypoint.new(0, RB_CORE), ColorSequenceKeypoint.new(0.4, RB_RED), ColorSequenceKeypoint.new(0.8, RB_BLUE), ColorSequenceKeypoint.new(1, VOID_BLACK) }), size = NumberSequence.new({ NumberSequenceKeypoint.new(0, isMassive and 6.2 or 3.6), NumberSequenceKeypoint.new(1, 0) }), transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.1), NumberSequenceKeypoint.new(1, 1) }), rate = isMassive and 140 or 90, speed = NumberRange.new(20, isMassive and 95 or 60), spread = Vector2.new(180, 180) })
+	spawnImpactFlash(model, blastPos, RB_RED, 52 * sMul, 7, 0.28)
 	playAuraSound("slam", { volume = isMassive and 0.85 or 0.65, speed = isMassive and 0.58 or 0.75, parentPart = coreBall, life = 3.2 })
 	shakeCamera(isMassive and 1.1 or 0.65, isMassive and 1.15 or 0.68, 28, blastPos, isMassive and 380 or 260)
 	spawnDoubleShockwave(blastPos, groundY, model, RB_RED, RB_BLUE, isMassive and 128 or 72)
@@ -1360,9 +1325,9 @@ RunService.RenderStepped:Connect(function(dt)
 	if pulsarRig and hrp and not antiLagEnabled then
 		local sz = 0.8 + (clampRange(auraState.auraSize, 2, 15, 8) - 2) * 0.14
 		local anchor = hrp.CFrame * CFrame.new(0, 1.2 + (clampRange(auraState.height, 2, 15, 5) - 2) * 0.35, 2.6 + (clampRange(auraState.distance, 2, 15, 5) - 2) * 0.42)
-		pulsarRig.core.Size = Vector3.new(3.0, 3.0, 3.0) * sz; pulsarRig.core.CFrame = anchor
-		pulsarRig.innerGlow.Size = Vector3.new(3.6, 3.6, 3.6) * sz; pulsarRig.innerGlow.CFrame = anchor * CFrame.Angles(t * 0.9, t * 1.4, 0)
-		pulsarRig.shell.Size = Vector3.new(4.5, 4.5, 4.5) * sz; pulsarRig.shell.CFrame = anchor * CFrame.Angles(-t * 0.7, t * 0.6, 0)
+		pulsarRig.core.Size = Vector3.new(2.8, 2.8, 2.8) * sz; pulsarRig.core.CFrame = anchor
+		pulsarRig.innerGlow.Size = Vector3.new(3.5, 3.5, 3.5) * sz; pulsarRig.innerGlow.CFrame = anchor * CFrame.Angles(t * 0.9, t * 1.4, 0)
+		pulsarRig.shell.Size = Vector3.new(4.6, 4.6, 4.6) * sz; pulsarRig.shell.CFrame = anchor * CFrame.Angles(-t * 0.7, t * 0.6, 0)
 		local spd = clampRange(auraState.orbitalSpeed, 2, 15, 6) * 0.42
 		for _, ring in ipairs(pulsarRig.rings) do
 			local spec = ring.spec; local rCF = anchor * spec.tilt * CFrame.Angles(0, t * spd * spec.speedMul, 0)
@@ -1426,58 +1391,78 @@ RunService.RenderStepped:Connect(function(dt)
 	end
 
 	if specialAuraState.ufoFlyEnabled and ufoFlyPos then
-		local moveVec = (hum and hum.MoveDirection.Magnitude > 0.05) and hum.MoveDirection or Vector3.zero
+		local cam = Workspace.CurrentCamera
+		local moveDir = Vector3.zero
+		if hum and hum.MoveDirection.Magnitude > 0.05 then
+			moveDir += Vector3.new(hum.MoveDirection.X, 0, hum.MoveDirection.Z)
+		end
+		if touchMoveVec.Magnitude > 0.05 then
+			local fwd = Vector3.new(-math.sin(ufoYaw), 0, -math.cos(ufoYaw))
+			local right = Vector3.new(math.cos(ufoYaw), 0, -math.sin(ufoYaw))
+			moveDir += (fwd * touchMoveVec.Y + right * touchMoveVec.X)
+		end
+		if moveDir.Magnitude > 1 then moveDir = moveDir.Unit end
 		local flySpeed = 46
-		ufoFlyPos = ufoFlyPos + Vector3.new(moveVec.X * flySpeed * dt, 0, moveVec.Z * flySpeed * dt)
+		ufoFlyPos += moveDir * flySpeed * dt
 		if UserInputService:IsKeyDown(Enum.KeyCode.Space) or UserInputService:IsKeyDown(Enum.KeyCode.E) then ufoFlyPos += Vector3.new(0, flySpeed * 0.75 * dt, 0) end
 		if UserInputService:IsKeyDown(Enum.KeyCode.LeftControl) or UserInputService:IsKeyDown(Enum.KeyCode.Q) then ufoFlyPos -= Vector3.new(0, flySpeed * 0.75 * dt, 0) end
-		if hrp then hrp.CFrame = CFrame.new(ufoFlyPos - Vector3.new(0, 5.5, 0)) end
-		local cam = Workspace.CurrentCamera
+		setCharacterStill(true)
 		if cam then
-			local lookDir = cam.CFrame.LookVector
+			local camOffset = CFrame.Angles(0, ufoYaw, 0) * CFrame.Angles(camPitch, 0, 0) * Vector3.new(0, 4.5, 16.5)
 			cam.CameraType = Enum.CameraType.Scriptable
-			cam.CFrame = CFrame.lookAt(ufoFlyPos - lookDir * 18 + Vector3.new(0, 7, 0), ufoFlyPos + lookDir * 24)
+			cam.CFrame = CFrame.lookAt(ufoFlyPos + camOffset, ufoFlyPos + Vector3.new(0, 1.4, 0))
 		end
 	end
 
 	if ufoRig and hrp and not antiLagEnabled and specialAuraState.ufoEnabled then
-		local uScale = 0.85 + (clampRange(specialAuraState.ufoSize, 2, 15, 8) - 2) * 0.12
-		local uHeight = 4.6 + (clampRange(specialAuraState.ufoHeight, 2, 15, 6) - 2) * 0.36
-		local bob = math.sin(t * 2.8) * 0.35
+		local uScale = 0.75 + (clampRange(specialAuraState.ufoSize, 2, 15, 7) - 2) * 0.10
+		local uHeight = 4.4 + (clampRange(specialAuraState.ufoHeight, 2, 15, 6) - 2) * 0.34
+		local bob = math.sin(t * 2.8) * 0.3
 		local anchorPos = (head and head.Name == "Head") and head.Position or (hrp.Position + Vector3.new(0, 2.2, 0))
 		local basePos, yaw = anchorPos + Vector3.new(0, (uHeight - 1.4) + bob, 0), t * 1.35
 		if specialAuraState.ufoFlyEnabled and ufoFlyPos then
-			basePos = ufoFlyPos
+			basePos = ufoFlyPos; yaw = ufoYaw
 		elseif specialAuraState.ufoOrbitEnabled then
 			local orbitSpd = clampRange(specialAuraState.ufoOrbitSpeed, 2, 15, 6) * 0.55
-			local orbitAngle = t * orbitSpd; local orbitRadius = 4.8 + (uScale - 0.85) * 2.4
+			local orbitAngle = t * orbitSpd; local orbitRadius = 4.8 + (uScale - 0.75) * 2.2
 			basePos = anchorPos + Vector3.new(math.cos(orbitAngle) * orbitRadius, (uHeight - 1.4) + bob, math.sin(orbitAngle) * orbitRadius)
 			yaw = -orbitAngle + (t * 1.8)
 		end
 		local baseCF = CFrame.new(basePos) * CFrame.Angles(0, yaw, 0)
-		ufoRig.hull.Size = Vector3.new(1.35, 8.6, 8.6) * uScale; ufoRig.hull.CFrame = baseCF * CFrame.Angles(0, 0, math.rad(90))
-		ufoRig.dome.Size = Vector3.new(4.3, 2.2, 4.3) * uScale; ufoRig.dome.CFrame = baseCF * CFrame.new(0, 0.85 * uScale, 0)
-		ufoRig.rim.Size = Vector3.new(0.45, 9.2, 9.2) * uScale; ufoRig.rim.CFrame = baseCF * CFrame.Angles(0, 0, math.rad(90))
-		ufoRig.underDisc.Size = Vector3.new(0.6, 4.8, 4.8) * uScale; ufoRig.underDisc.CFrame = baseCF * CFrame.new(0, -0.65 * uScale, 0) * CFrame.Angles(0, 0, math.rad(90))
-		ufoRig.beam.Size = Vector3.new(5.8, 3.6, 3.6) * uScale; ufoRig.beam.CFrame = baseCF * CFrame.new(0, -3.4 * uScale, 0) * CFrame.Angles(0, 0, math.rad(90))
-		local podRadius = 4.25 * uScale
+		ufoRig.hull.Size = Vector3.new(0.58, 6.0, 6.0) * uScale; ufoRig.hull.CFrame = baseCF * CFrame.Angles(0, 0, math.rad(90))
+		ufoRig.dome.Size = Vector3.new(2.5, 1.35, 2.5) * uScale; ufoRig.dome.CFrame = baseCF * CFrame.new(0, 0.52 * uScale, 0)
+		ufoRig.rim.Size = Vector3.new(0.18, 6.35, 6.35) * uScale; ufoRig.rim.CFrame = baseCF * CFrame.Angles(0, 0, math.rad(90))
+		ufoRig.underDisc.Size = Vector3.new(0.28, 3.2, 3.2) * uScale; ufoRig.underDisc.CFrame = baseCF * CFrame.new(0, -0.35 * uScale, 0) * CFrame.Angles(0, 0, math.rad(90))
+		ufoRig.beam.Size = Vector3.new(4.2, 2.2, 2.2) * uScale; ufoRig.beam.CFrame = baseCF * CFrame.new(0, -2.3 * uScale, 0) * CFrame.Angles(0, 0, math.rad(90))
+		local podRadius = 3.12 * uScale
 		for _, pod in ipairs(ufoRig.pods) do
-			pod.part.Size = Vector3.new(0.62, 0.42, 0.62) * uScale
-			pod.part.CFrame = baseCF * CFrame.Angles(0, pod.angle, 0) * CFrame.new(podRadius, -0.22 * uScale, 0)
+			pod.part.Size = Vector3.new(0.32, 0.28, 0.32) * uScale
+			pod.part.CFrame = baseCF * CFrame.Angles(0, pod.angle, 0) * CFrame.new(podRadius, -0.14 * uScale, 0)
 		end
 	end
 
 	if railgunRig and ufoRig and ufoRig.hull and not antiLagEnabled and specialAuraState.railgunEnabled then
-		local baseCF = ufoRig.hull.CFrame * CFrame.Angles(0, 0, math.rad(-90)) * CFrame.new(0, 1.35, 0)
-		railgunRig.body.CFrame = baseCF; railgunRig.railL.CFrame = baseCF * CFrame.new(-0.46, 0.16, -1.1); railgunRig.railR.CFrame = baseCF * CFrame.new(0.46, 0.16, -1.1)
-		railgunRig.core.CFrame = baseCF * CFrame.new(0, 0.16, -1.0); railgunRig.muzzle.CFrame = baseCF * CFrame.new(0, 0.16, -4.35)
+		local baseCF = ufoRig.hull.CFrame * CFrame.Angles(0, 0, math.rad(-90)) * CFrame.new(0, 1.15, 0)
+		local recoil = math.max(0, 1 - (railgunChargeState.charge or 0)) * 0.06
+		railgunRig.body.CFrame = baseCF * CFrame.new(0, 0, recoil)
+		railgunRig.shroud.CFrame = baseCF * CFrame.new(0, 0.24, -0.55)
+		railgunRig.railL.CFrame = baseCF * CFrame.new(-0.48, 0.16, -1.35); railgunRig.railR.CFrame = baseCF * CFrame.new(0.48, 0.16, -1.35)
+		railgunRig.core.CFrame = baseCF * CFrame.new(0, 0.16, -1.25)
+		railgunRig.muzzle.CFrame = baseCF * CFrame.new(0, 0.16, -4.85)
+		railgunRig.muzzleRing.CFrame = baseCF * CFrame.new(0, 0.16, -4.65) * CFrame.Angles(t * 7, 0, math.rad(90))
+		for _, coil in ipairs(railgunRig.coils) do coil.part.CFrame = baseCF * CFrame.new(0, 0.26, coil.z) end
+		for _, fin in ipairs(railgunRig.fins) do fin.part.CFrame = baseCF * CFrame.new(fin.x, fin.y, fin.z) end
 	end
 
 	if blasterRig and ufoRig and ufoRig.hull and not antiLagEnabled and specialAuraState.railBlasterEnabled then
-		local baseCF = ufoRig.hull.CFrame * CFrame.Angles(0, 0, math.rad(-90)) * CFrame.new(0, -1.65, 0)
-		blasterRig.mount.CFrame = baseCF * CFrame.new(0, 0.55, 0) * CFrame.Angles(0, 0, math.rad(90)); blasterRig.body.CFrame = baseCF
-		blasterRig.prongRed.CFrame = baseCF * CFrame.new(-0.58, -0.05, -1.35); blasterRig.prongBlue.CFrame = baseCF * CFrame.new(0.58, -0.05, -1.35)
-		blasterRig.core.CFrame = baseCF * CFrame.new(0, -0.05, -0.8); blasterRig.muzzle.CFrame = baseCF * CFrame.new(0, -0.05, -3.55)
+		local baseCF = ufoRig.hull.CFrame * CFrame.Angles(0, 0, math.rad(-90)) * CFrame.new(0, -1.35, 0)
+		blasterRig.mount.CFrame = baseCF * CFrame.new(0, 0.52, 0) * CFrame.Angles(0, 0, math.rad(90)); blasterRig.body.CFrame = baseCF
+		blasterRig.prongRed.CFrame = baseCF * CFrame.new(-0.62, -0.05, -1.55); blasterRig.prongBlue.CFrame = baseCF * CFrame.new(0.62, -0.05, -1.55)
+		blasterRig.core.CFrame = baseCF * CFrame.new(0, -0.05, -0.85) * CFrame.Angles(t * 6, t * 4, 0)
+		blasterRig.gyroRed.CFrame = baseCF * CFrame.new(0, -0.05, -0.85) * CFrame.Angles(t * 5, 0, math.rad(90))
+		blasterRig.gyroBlue.CFrame = baseCF * CFrame.new(0, -0.05, -0.85) * CFrame.Angles(0, t * -5, math.rad(90))
+		blasterRig.muzzle.CFrame = baseCF * CFrame.new(0, -0.05, -4.15)
+		for _, ch in ipairs(blasterRig.chevrons) do ch.part.CFrame = baseCF * CFrame.new(0, 0.36, ch.z) end
 	end
 
 	if railgunChargeState.charging and railgunRig and railgunRig.muzzle and not antiLagEnabled then
@@ -1563,7 +1548,7 @@ round(mainFrame, 14); stroke(mainFrame, RED_GLOW, 1.85, 0.08)
 local uiScale = make("UIScale", { Scale = 1 }, mainFrame)
 
 local topBar = make("Frame", { Size = UDim2.new(1, 0, 0, 40), BackgroundColor3 = BG_PANEL, BorderSizePixel = 0, ZIndex = 12 }, mainFrame)
-make("TextLabel", { Size = UDim2.new(1, -100, 1, 0), Position = UDim2.fromOffset(14, 0), BackgroundTransparency = 1, Text = HUB_NAME .. "  •  5-RING ULTRA", TextXAlignment = Enum.TextXAlignment.Left, Font = Enum.Font.GothamBlack, TextSize = 12, TextColor3 = TEXT_LIGHT, ZIndex = 13 }, topBar)
+make("TextLabel", { Size = UDim2.new(1, -100, 1, 0), Position = UDim2.fromOffset(14, 0), BackgroundTransparency = 1, Text = HUB_NAME .. "  •  100x ULTRA", TextXAlignment = Enum.TextXAlignment.Left, Font = Enum.Font.GothamBlack, TextSize = 12, TextColor3 = TEXT_LIGHT, ZIndex = 13 }, topBar)
 local closeHeaderBtn = make("TextButton", { Size = UDim2.fromOffset(66, 26), Position = UDim2.new(1, -76, 0.5, -13), BackgroundColor3 = RED_DARK, Text = "CLOSE", Font = Enum.Font.GothamBlack, TextSize = 10, TextColor3 = TEXT_LIGHT, BorderSizePixel = 0, ZIndex = 14 }, topBar)
 round(closeHeaderBtn, 6); makeDraggable(topBar, mainFrame)
 
@@ -1700,7 +1685,7 @@ end)
 UserInputService.InputEnded:Connect(function(input)
 	if not railgunChargeState.charging then return end
 	if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
-				local screenPos = input.Position or railgunChargeState.lastScreenPos
+		local screenPos = input		.Position or railgunChargeState.lastScreenPos
 		local finalCharge = math.clamp((os.clock() - railgunChargeState.startTime) / 1.5, 0.15, 1.0)
 		railgunChargeState.charging = false
 		railgunChargeState.charge = 0
